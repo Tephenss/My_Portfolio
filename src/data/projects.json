@@ -1,0 +1,84 @@
+[
+  {
+    "type": "video-list",
+    "title": "CCS PulseConnect Web",
+    "description": "CCS Event System web portal for Laguna University (BSIT & CS), built with PHP, Tailwind CSS, Supabase, and Firebase. Supports role-based login with email OTP device trust, admin/teacher dashboards, simple and multi-session seminar lifecycles, QR attendance, evaluations, certificates, and app showcase slide management.",
+    "media": "./Asset/video/login-form.mp4",
+    "role": "PHP · Tailwind CSS · Supabase · Firebase · 4 Video Captures",
+    "year": "2026",
+    "category": "Web",
+    "image": "./Asset/img/project-01.svg",
+    "captures": [
+      {
+        "title": "Login Form",
+        "file": "./Asset/video/login-form.mp4",
+        "tag": "CSRF + Email OTP Device-Trust Auth"
+      },
+      {
+        "title": "Dashboard",
+        "file": "./Asset/video/dashboard.mp4",
+        "tag": "Role-Based Admin & Teacher Home"
+      },
+      {
+        "title": "Events",
+        "file": "./Asset/video/events.mp4",
+        "tag": "Published Events, Seminars & Attendance"
+      },
+      {
+        "title": "Showcase",
+        "file": "./Asset/video/showcase.mp4",
+        "tag": "Drag-and-Drop App Showcase Slides"
+      }
+    ]
+  },
+  {
+    "type": "video-list",
+    "fit": "contain",
+    "title": "CCS PulseConnect Mobile App",
+    "description": "Companion Flutter mobile application for CCS PulseConnect—connecting students and teachers with role-based login, live event home feed, digital QR tickets, attendance, evaluations, and certificates. Select any capture above to preview.",
+    "media": "./Asset/video/mobile/login.mp4",
+    "role": "Flutter · Firebase · Supabase · 3 Video Captures",
+    "year": "2026",
+    "category": "Mobile App",
+    "image": "./Asset/img/project-02.svg",
+    "captures": [
+      {
+        "title": "Login",
+        "file": "./Asset/video/mobile/login.mp4",
+        "tag": "Student & Teacher Authentication"
+      },
+      {
+        "title": "Home",
+        "file": "./Asset/video/mobile/home.mp4",
+        "tag": "Live Events & Showcase Feed"
+      },
+      {
+        "title": "Ticket",
+        "file": "./Asset/video/mobile/ticket.mp4",
+        "tag": "Digital QR Event Ticket"
+      }
+    ]
+  },
+  {
+    "type": "image",
+    "badge": "WEB SYSTEM",
+    "title": "iAttendance Web",
+    "description": "Attendance and academic management web system built with PHP, MySQL/MariaDB (PDO), Bootstrap 5, PHPMailer, Dompdf, and Firebase sync. Features 2FA email verification, CSRF/XSS protection, and separate portals: Admins manage sections, teachers, students, timetables, enrollments, and semester archives; Teachers record class attendance, grades/marks, schedules, and export PDF/CSV reports; Students track daily classes, attendance rates, marks, and weekly timetables.",
+    "media": "./Asset/img/project-03.svg",
+    "role": "PHP · MySQL · Bootstrap 5 · PHPMailer · Dompdf · Firebase",
+    "year": "2025",
+    "category": "Web",
+    "image": "./Asset/img/project-03.svg"
+  },
+  {
+    "type": "image",
+    "badge": "ANDROID APP",
+    "title": "iAttendance Mobile App",
+    "description": "Native Java Android application (com.example.iattendance) powered by Firebase Authentication, Firebase Realtime Database, BCrypt password hashing, and JavaMail OTP verification. Opens with a splash flow into secure 2FA email verification and routes users to dedicated Admin, Teacher, and Student dashboards synced with the iAttendance platform.",
+    "media": "./Asset/img/project-04.svg",
+    "role": "Android (Java) · Firebase Auth & Realtime DB · BCrypt · JavaMail",
+    "year": "2025",
+    "category": "Mobile App",
+    "image": "./Asset/img/project-04.svg"
+  }
+]

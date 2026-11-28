@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+  <defs>
+    <radialGradient id="g2" cx="72%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#e32b3c" stop-opacity="0.26"/>
+      <stop offset="55%" stop-color="#41080f" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#090909" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="600" fill="#0d0b0b"/>
+  <rect width="960" height="600" fill="url(#g2)"/>
+  <g stroke="#292323" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="600"/>
+    <line x1="880" y1="0" x2="880" y2="600"/>
+    <line x1="0" y1="90" x2="960" y2="90"/>
+    <line x1="0" y1="510" x2="960" y2="510"/>
+  </g>
+  <g transform="translate(565 145)">
+    <rect x="0" y="0" width="175" height="295" rx="18" fill="#141010" stroke="#e32b3c" stroke-width="2"/>
+    <rect x="18" y="28" width="139" height="225" fill="#090909" stroke="#292323" stroke-width="1"/>
+    <rect x="34" y="48" width="107" height="58" fill="#e32b3c" fill-opacity="0.72"/>
+    <rect x="34" y="122" width="107" height="16" fill="#f2efeb" fill-opacity="0.24"/>
+    <rect x="34" y="150" width="75" height="12" fill="#f2efeb" fill-opacity="0.16"/>
+    <rect x="34" y="185" width="48" height="48" fill="#ef4151" fill-opacity="0.28" stroke="#ef4151"/>
+    <rect x="93" y="185" width="48" height="48" fill="#1e1516" stroke="#493137"/>
+  </g>
+  <rect x="80" y="90" width="800" height="420" fill="none" stroke="#493137" stroke-width="1.5"/>
+  <text x="120" y="155" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#a09c9a">02 / MOBILE APP · 3 CAPTURES</text>
+  <text x="120" y="455" font-family="Impact, Arial Black, sans-serif" font-size="46" fill="#f2efeb" letter-spacing="1">CCS PULSECONNECT APP</text>
+</svg>
