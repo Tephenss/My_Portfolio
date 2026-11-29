@@ -60,25 +60,56 @@
     ]
   },
   {
-    "type": "image",
-    "badge": "WEB SYSTEM",
+    "type": "video-list",
+    "fit": "contain",
+    "badge": "WEB SYSTEM · LIVE DEMO",
     "title": "iAttendance Web",
-    "description": "Attendance and academic management web system built with PHP, MySQL/MariaDB (PDO), Bootstrap 5, PHPMailer, Dompdf, and Firebase sync. Features 2FA email verification, CSRF/XSS protection, and separate portals: Admins manage sections, teachers, students, timetables, enrollments, and semester archives; Teachers record class attendance, grades/marks, schedules, and export PDF/CSV reports; Students track daily classes, attendance rates, marks, and weekly timetables.",
-    "media": "./Asset/img/project-03.svg",
-    "role": "PHP · MySQL · Bootstrap 5 · PHPMailer · Dompdf · Firebase",
+    "description": "Attendance and academic management web system built with PHP, MySQL/MariaDB (PDO), Bootstrap 5, PHPMailer, Dompdf, and real-time Firebase sync with the Android app and custom RFID hardware scanner. Features 2FA email verification, CSRF/XSS protection, live RFID scan updates (Present/Late/Absent), and separate Admin, Teacher, and Student portals with PDF/CSV reporting.",
+    "media": "./Asset/video/iattendance-web.mp4",
+    "role": "PHP · MySQL · Bootstrap 5 · PHPMailer · Dompdf · Firebase · Demo Video",
     "year": "2025",
     "category": "Web",
-    "image": "./Asset/img/project-03.svg"
+    "image": "./Asset/img/project-03.svg",
+    "captures": [
+      {
+        "title": "Web Portal & Live RFID Sync Demo",
+        "file": "./Asset/video/iattendance-web.mp4",
+        "tag": "RFID Tap -> Android App Accept -> Real-Time Web Update"
+      }
+    ]
   },
   {
-    "type": "image",
-    "badge": "ANDROID APP",
+    "type": "image-list",
+    "fit": "contain",
+    "badge": "ANDROID APP · 4 PHOTOS",
     "title": "iAttendance Mobile App",
-    "description": "Native Java Android application (com.example.iattendance) powered by Firebase Authentication, Firebase Realtime Database, BCrypt password hashing, and JavaMail OTP verification. Opens with a splash flow into secure 2FA email verification and routes users to dedicated Admin, Teacher, and Student dashboards synced with the iAttendance platform.",
-    "media": "./Asset/img/project-04.svg",
-    "role": "Android (Java) · Firebase Auth & Realtime DB · BCrypt · JavaMail",
+    "description": "Native Java Android application (com.example.iattendance) paired with a custom microcontroller RFID hardware scanner, powered by Firebase Authentication, Firebase Realtime Database, BCrypt password hashing, and JavaMail OTP verification. Supports 2FA email verification, Admin/Teacher/Student dashboards, and real-time RFID attendance listening with live student scan review (Accept/Decline and Late status detection).",
+    "media": "./Asset/img/iattendance/rfid-live-scan.jpg",
+    "role": "Android (Java) · RFID Hardware · Firebase Auth & Realtime DB · BCrypt · JavaMail · 4 Photos",
     "year": "2025",
     "category": "Mobile App",
-    "image": "./Asset/img/project-04.svg"
+    "image": "./Asset/img/iattendance/rfid-live-scan.jpg",
+    "captures": [
+      {
+        "title": "Live RFID Scan & App Verification",
+        "file": "./Asset/img/iattendance/rfid-live-scan.jpg",
+        "tag": "Card Tap Syncing Student Profile & Late Status"
+      },
+      {
+        "title": "RFID Scanner Listening State",
+        "file": "./Asset/img/iattendance/rfid-listening.jpg",
+        "tag": "Active Session · Waiting for RFID Tap & Log List"
+      },
+      {
+        "title": "RFID Card Tap on Enclosure",
+        "file": "./Asset/img/iattendance/rfid-card-tap.jpg",
+        "tag": "Contactless Student ID Scan on Custom Reader"
+      },
+      {
+        "title": "iAttendance RFID Hardware Box",
+        "file": "./Asset/img/iattendance/rfid-hardware-box.jpg",
+        "tag": "Microcontroller + RFID Reader Module Enclosure"
+      }
+    ]
   }
 ]
