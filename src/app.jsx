@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useContext, createContext, useCallback, useId, Fragment } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, AnimatePresence, MotionConfig, animate, useScroll, useTransform, useSpring, useReducedMotion, useMotionValue, useMotionTemplate, useMotionValueEvent, useAnimationFrame, useInView } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, Phone, MapPin, Instagram, Youtube, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, Phone, MapPin, Instagram, Youtube, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink, Sun, Moon } from 'lucide-react';
 import archive from './data/projects.json';
 import brands from './data/brands.json';
 import './styles.css';
@@ -71,7 +71,7 @@ function Magnetic({ children, className = '', ...props }) {
   }} onPointerLeave={() => { x.set(0); y.set(0); }} {...props}>{children}</motion.a>;
 }
 
-function Header() {
+function Header({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('home');
   useEffect(() => {
@@ -86,7 +86,7 @@ function Header() {
   return <header className="site-header">
     <a className="wordmark" href="#home" aria-label="Mark Stephen Espinosa, home">STEPHEN<span>®</span></a>
     <nav className="desktop-nav" aria-label="Primary navigation">{[['portfolio', 'Work'], ['awards', 'Awards'], ['about', 'About'], ['experience', 'Journey'], ['contact', 'Contact']].map(([id, label]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
-    <div className="header-actions"><a className="header-contact" href="#contact">Let’s talk <ArrowUpRight size={16} /></a><button className="menu-toggle icon-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button></div>
+    <div className="header-actions"><button type="button" className="theme-toggle icon-button" onClick={onToggleTheme} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} aria-pressed={theme === 'light'} title={theme === 'dark' ? 'Light mode' : 'Dark mode'}>{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</button><a className="header-contact" href="#contact">Let’s talk <ArrowUpRight size={16} /></a><button className="menu-toggle icon-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button></div>
     <AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Mobile navigation" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>{[['home', 'Home'], ['portfolio', 'Work'], ['awards', 'Awards'], ['about', 'About'], ['experience', 'Journey'], ['contact', 'Contact']].map(([id, label], i) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}><span>0{i + 1}</span>{label}<ArrowUpRight size={18} /></a>)}</motion.nav>}</AnimatePresence>
   </header>;
 }
@@ -536,9 +536,19 @@ function App() {
   const enabled = !reduced;
   const [opened, setOpened] = useState(false);
   const [project, setProject] = useState(null);
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem('stephen-theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
+  });
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 28, restDelta: 0.001 });
   useEffect(() => { document.documentElement.dataset.motion = enabled ? 'on' : 'off'; }, [enabled]);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('stephen-theme', theme); } catch {}
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f3ee' : '#090909');
+  }, [theme]);
+  const toggleTheme = useCallback(() => setTheme(t => (t === 'dark' ? 'light' : 'dark')), []);
   const close = React.useCallback(() => setProject(null), []);
   const handleSplashOpen = useCallback(() => setOpened(true), []);
   const started = opened || !enabled;
@@ -547,7 +557,7 @@ function App() {
       {enabled && <InkSplash onOpen={handleSplashOpen}/>}
       <a className="skip-link" href="#portfolio">Skip to work</a>
       <motion.div className="reading-progress" style={{ scaleX: enabled ? progress : scrollYProgress }}/>
-      <Header/>
+      <Header theme={theme} onToggleTheme={toggleTheme}/>
       <main>
         <Hero onProject={setProject} started={started}/>
         <Portfolio onProject={setProject}/>
