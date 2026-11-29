@@ -92,28 +92,95 @@ function Header() {
 }
 
 function Hero({ onProject, started }) {
-  const ref = useRef(null);
+  const stageRef = useRef(null);
+  const heroRef = useRef(null);
+  const portraitRef = useRef(null);
+  const portraitImgRef = useRef(null);
   const enabled = useContext(MotionContext);
   const [shaded, setShaded] = useState(false);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const titleY = useTransform(scrollYProgress, [0, 1], [0, 180]);
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 85]);
-  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, -55]);
-  return <section id="home" className="hero" ref={ref}>
-    <div className="hero-top"><span>BSIT · SYSTEM DEVELOPMENT<br/><span className="muted">MOBILE · WEB · UI/UX</span></span><span className="availability"><i />OPEN FOR INTERNSHIP &amp; COLLABORATION</span></div>
-    <motion.div className="hero-title display" aria-hidden="true" style={enabled ? { y: titleY } : {}} initial={enabled ? { clipPath: 'inset(0 0 100% 0)' } : false} animate={started ? { clipPath: 'inset(0 0 0% 0)' } : undefined} transition={{ duration: 1.4, ease: EASE }}>PORTFOLIO</motion.div>
-    <motion.div className={`hero-portrait ${shaded ? 'is-shaded' : ''}`} style={enabled ? { y: portraitY, scale: portraitScale } : {}} initial={enabled ? { opacity: 0 } : false} animate={started ? { opacity: 1 } : undefined} transition={{ duration: 1.2, delay: 0.2 }} onClick={() => setShaded(v => !v)}><img className="portrait-base" src="./Asset/img/stephen-portrait.png" alt="Mark Stephen C. Espinosa in a black suit with red studio rim lighting" width="1024" height="1536" fetchPriority="high" /><img className="portrait-shades" src="./Asset/img/stephen-portrait-shades.png" alt="" aria-hidden="true" width="1024" height="1536" /></motion.div>
-    <motion.div className="hero-intro" style={enabled ? { y: copyY } : {}} initial={enabled ? { opacity: 0, x: -35 } : false} animate={started ? { opacity: 1, x: 0 } : undefined} transition={{ duration: 0.9, delay: 0.35, ease: EASE }}>
-      <p className="handwriting">Hello, I’m</p><h1 className="display">STEPHEN<span>.</span></h1><p className="hero-role">SYSTEM &amp; APP<br />DEVELOPER</p><p className="hero-description">Mark Stephen C. Espinosa — BSIT System Development student building mobile apps, web systems, and clean user interfaces.</p>
-      <Magnetic href="#portfolio" className="primary-link">Explore my work <ArrowDown size={17}/></Magnetic>
-      <span className="hero-location"><MapPin size={12} /> MAJAYJAY, LAGUNA, PH</span>
-    </motion.div>
-    <motion.div className="hero-side" initial={enabled ? { opacity: 0, x: 30 } : false} animate={started ? { opacity: 1, x: 0 } : undefined} transition={{ duration: 1, delay: 0.55, ease: EASE }}>
-      <div className="hero-manifesto"><span className="crosshair" aria-hidden="true">✳</span><p>Every build.<br />A better experience.</p></div>
-      <div className="hero-stats"><div><span className="display">08</span><p>CONFERENCES &amp;<br/>SEMINARS</p></div><div><span className="display">08</span><p>CORE TECH<br/>SKILLS</p></div><div className="hero-award-stat"><span className="display">03</span><a href="#awards" aria-label="View Stephen's awards and honors">AWARDS WON<ArrowUpRight size={12}/></a></div><a href="#contact"><ArrowUpRight size={16}/><span>INTERNSHIP READY</span></a></div>
-    </motion.div>
-    <div className="hero-bottom"><button className="reel-button" onClick={() => onProject(featured[0])}><span className="play-circle"><Play size={12} fill="currentColor" /></span>VIEW FEATURED<span className="muted">CCS PULSECONNECT WEB</span></button><span className="hero-scroll">SCROLL TO DISCOVER <ArrowDown size={13}/></span><span className="edition">LAGUNA UNIVERSITY / 2023–2026</span></div>
+  const [zooming, setZooming] = useState(false);
+  const [eyeOrigin, setEyeOrigin] = useState('41% 33%');
+  const [vignetteY, setVignetteY] = useState('50%');
+  const eyeXDelta = useMotionValue(0);
+  const eyeYDelta = useMotionValue(0);
+
+  const { scrollYProgress } = useScroll({ target: stageRef, offset: ['start start', 'end end'] });
+  const smoothScroll = useSpring(scrollYProgress, { stiffness: 180, damping: 32, restDelta: 0.0005 });
+  const progress = enabled ? smoothScroll : scrollYProgress;
+
+  const updateEyeTarget = useCallback(() => {
+    const hero = heroRef.current;
+    const portrait = portraitRef.current;
+    const img = portraitImgRef.current;
+    if (!hero || !portrait || !img) return;
+    const heroW = hero.clientWidth;
+    const heroH = hero.clientHeight;
+    const iW = img.offsetWidth;
+    const iH = img.offsetHeight;
+    if (!heroW || !iW || !iH) return;
+    const natRatio = (img.naturalWidth || 1024) / (img.naturalHeight || 1536);
+    const boxRatio = iW / iH;
+    const rh = boxRatio > natRatio ? iH : iW / natRatio;
+    const rw = boxRatio > natRatio ? rh * natRatio : iW;
+    const objPos = getComputedStyle(img).objectPosition || '';
+    const isBottom = objPos.includes('100%') || objPos.includes('bottom');
+    const imgLeftInPortrait = img.offsetLeft + (iW - rw) / 2;
+    const imgTopInPortrait = isBottom ? img.offsetTop + (iH - rh) : img.offsetTop;
+    // Target left-side dark pupil in stephen-portrait.png (41.26% x, 33.46% y)
+    const ox = imgLeftInPortrait + rw * 0.4126;
+    const oy = imgTopInPortrait + rh * 0.3346;
+    const stickyTop = parseFloat(getComputedStyle(hero).top) || 66;
+    const targetY = Math.min(heroH / 2, Math.max(120, (window.innerHeight - stickyTop) / 2));
+    setEyeOrigin(`${ox.toFixed(1)}px ${oy.toFixed(1)}px`);
+    setVignetteY(`${targetY.toFixed(1)}px`);
+    eyeXDelta.set(heroW / 2 - (portrait.offsetLeft + ox));
+    eyeYDelta.set(targetY - (portrait.offsetTop + oy));
+  }, [eyeXDelta, eyeYDelta]);
+
+  useEffect(() => {
+    updateEyeTarget();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateEyeTarget) : null;
+    if (ro && heroRef.current) ro.observe(heroRef.current);
+    window.addEventListener('resize', updateEyeTarget);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', updateEyeTarget);
+    };
+  }, [updateEyeTarget]);
+
+  useMotionValueEvent(progress, 'change', v => {
+    const next = v > 0.03;
+    setZooming(prev => (prev === next ? prev : next));
+  });
+
+  const uiOpacity = useTransform(progress, [0, 0.24], [1, 0]);
+  const titleY = useTransform(progress, [0, 0.32], [0, 75]);
+  const copyY = useTransform(progress, [0, 0.32], [0, -45]);
+  const portraitScale = useTransform(progress, [0, 0.2, 0.48, 0.74, 0.92], [1, 1.5, 4.2, 13, 34]);
+  const panRatio = useTransform(progress, [0, 0.08, 0.36], [0, 0.22, 1]);
+  const portraitX = useTransform([panRatio, eyeXDelta], ([p, d]) => p * d);
+  const portraitY = useTransform([panRatio, eyeYDelta], ([p, d]) => p * d);
+  const vignetteOpacity = useTransform(progress, [0, 0.32, 0.72, 0.9], [0, 0.25, 0.92, 1]);
+  const blackoutOpacity = useTransform(progress, [0.76, 0.94], [0, 1]);
+
+  return <section id="home" className="hero-stage" ref={stageRef}>
+    <div className="hero" ref={heroRef} style={{ '--eye-cy': vignetteY }}>
+      <motion.div className="hero-top" style={enabled ? { opacity: uiOpacity } : undefined}><span>BSIT · SYSTEM DEVELOPMENT<br/><span className="muted">MOBILE · WEB · UI/UX</span></span><span className="availability"><i />OPEN FOR INTERNSHIP &amp; COLLABORATION</span></motion.div>
+      <motion.div className="hero-title display" aria-hidden="true" style={enabled ? { y: titleY, opacity: uiOpacity } : {}} initial={enabled ? { clipPath: 'inset(0 0 100% 0)' } : false} animate={started ? { clipPath: 'inset(0 0 0% 0)' } : undefined} transition={{ duration: 1.4, ease: EASE }}>PORTFOLIO</motion.div>
+      <motion.div ref={portraitRef} className={`hero-portrait ${shaded ? 'is-shaded' : ''} ${zooming ? 'is-eye-zoom' : ''}`} style={enabled ? { x: portraitX, y: portraitY, scale: portraitScale, transformOrigin: eyeOrigin } : {}} initial={enabled ? { opacity: 0 } : false} animate={started ? { opacity: 1 } : undefined} transition={{ duration: 1.2, delay: 0.2 }} onClick={() => setShaded(v => !v)}><img ref={portraitImgRef} className="portrait-base" src="./Asset/img/stephen-portrait.png" alt="Mark Stephen C. Espinosa in a black suit with red studio rim lighting" width="1024" height="1536" fetchPriority="high" onLoad={updateEyeTarget} /><img className="portrait-shades" src="./Asset/img/stephen-portrait-shades.png" alt="" aria-hidden="true" width="1024" height="1536" /></motion.div>
+      <motion.div className="hero-intro" style={enabled ? { y: copyY, opacity: uiOpacity } : {}} initial={enabled ? { opacity: 0, x: -35 } : false} animate={started ? { opacity: 1, x: 0 } : undefined} transition={{ duration: 0.9, delay: 0.35, ease: EASE }}>
+        <p className="handwriting">Hello, I’m</p><h1 className="display">STEPHEN<span>.</span></h1><p className="hero-role">SYSTEM &amp; APP<br />DEVELOPER</p><p className="hero-description">Mark Stephen C. Espinosa — BSIT System Development student building mobile apps, web systems, and clean user interfaces.</p>
+        <Magnetic href="#portfolio" className="primary-link">Explore my work <ArrowDown size={17}/></Magnetic>
+        <span className="hero-location"><MapPin size={12} /> MAJAYJAY, LAGUNA, PH</span>
+      </motion.div>
+      <motion.div className="hero-side" style={enabled ? { opacity: uiOpacity } : undefined} initial={enabled ? { opacity: 0, x: 30 } : false} animate={started ? { opacity: 1, x: 0 } : undefined} transition={{ duration: 1, delay: 0.55, ease: EASE }}>
+        <div className="hero-manifesto"><span className="crosshair" aria-hidden="true">✳</span><p>Every build.<br />A better experience.</p></div>
+        <div className="hero-stats"><div><span className="display">08</span><p>CONFERENCES &amp;<br/>SEMINARS</p></div><div><span className="display">08</span><p>CORE TECH<br/>SKILLS</p></div><div className="hero-award-stat"><span className="display">03</span><a href="#awards" aria-label="View Stephen's awards and honors">AWARDS WON<ArrowUpRight size={12}/></a></div><a href="#contact"><ArrowUpRight size={16}/><span>INTERNSHIP READY</span></a></div>
+      </motion.div>
+      <motion.div className="hero-bottom" style={enabled ? { opacity: uiOpacity } : undefined}><button className="reel-button" onClick={() => onProject(featured[0])}><span className="play-circle"><Play size={12} fill="currentColor" /></span>VIEW FEATURED<span className="muted">CCS PULSECONNECT WEB</span></button><span className="hero-scroll">SCROLL TO DISCOVER <ArrowDown size={13}/></span><span className="edition">LAGUNA UNIVERSITY / 2023–2026</span></motion.div>
+      {enabled && <motion.div className="hero-eye-vignette" aria-hidden="true" style={{ opacity: vignetteOpacity }} />}
+      {enabled && <motion.div className="hero-eye-blackout" aria-hidden="true" style={{ opacity: blackoutOpacity }} />}
+    </div>
   </section>;
 }
 
